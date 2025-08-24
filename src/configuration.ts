@@ -19,6 +19,7 @@ class LanguageConfiguration {
                     types.add('hex');
                     types.add('hex+alpha');
                     types.add('css-color-names');
+                    types.add("bare-hsl");
                     break;
                 case 'rgb':
                 case 'hsl':
