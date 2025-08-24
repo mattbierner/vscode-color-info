@@ -136,7 +136,8 @@
                     "hex+alpha",
                     "rgb",
                     "hsl",
-                    "css-color-names"
+                    "css-color-names",
+                    "bare-hsl"
                   ]
                 }
               }

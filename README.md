@@ -74,13 +74,8 @@ Each element consists of:
     * `hsl` - Css hsl or hsla (`hsl(1, 2, 3)` or  `hsla(1, 2, 3, 0.5)`)
     * `css-colors-names` - Css color names (`red`, `blue`)
 
+* `bare-hsl` - Bare HSL values like `210 30% 95%` or with alpha `/ 0.2`
+
 VSCode does not currently support nested languages, so to enable Color Info in an `html` file, you must add:
 
-```json
-{
-    "selector": "html",
-    "colors": "css"
-}
 ```
-
-To your `colorInfo.languages` setting. Make you add this setting to the end of the default `colorInfo.languages` setting so that you do not disable Color Info for the standard languages.
