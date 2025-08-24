@@ -56,7 +56,7 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   function updateDecorations(editor: vscode.TextEditor | undefined) {
-    if (!editor) return;
+    if (!editor || !decorationType) return;
 
     const document = editor.document;
     const workspaceConfig = vscode.workspace.getConfiguration("colorInfo");
@@ -107,7 +107,7 @@ export function activate(context: vscode.ExtensionContext) {
       };
     });
 
-    editor.setDecorations(decorationType!, decorations);
+    editor.setDecorations(decorationType, decorations);
   }
 
   vscode.window.onDidChangeActiveTextEditor(
@@ -131,11 +131,13 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions
   );
 
-  // Initial update
-  updateDecorations(vscode.window.activeTextEditor);
-
   vscode.workspace.onDidChangeConfiguration(() => {
     reload();
   });
+
+  // Call reload first to initialize everything
   reload();
+
+  // Then do initial update
+  updateDecorations(vscode.window.activeTextEditor);
 }
